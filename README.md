@@ -21,7 +21,7 @@ A web-based Smart Parking Management System built using pure Java Servlets, JSP,
 
 ## Architecture
 MVC Pattern:
-- **Model** → User.java, ParkingSlot.java, Booking.java
+- **Model** → ParkingSlot.java, Booking.java
 - **View** → index.jsp, dashboard.jsp, ticket.jsp
 - **Controller** → LoginServlet, BookingServlet, CheckoutServlet, DashboardServlet
 
