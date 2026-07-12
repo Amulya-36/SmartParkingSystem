@@ -35,7 +35,7 @@ MVC Pattern:
 4. Update DB credentials in `DBConnection.java`
 5. Build with Maven: `mvn clean compile`
 6. Deploy to Apache Tomcat 11
-7. Access at `http://localhost:8080/SmartParkingSystem/`
+7. Access at `http://localhost:8082/SmartParkingSystem/`
 
 ## Test Credentials
 | Email | Password | Vehicle Type |
