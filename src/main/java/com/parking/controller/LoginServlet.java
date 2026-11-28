@@ -35,35 +35,25 @@ public class LoginServlet extends HttpServlet {
             ResultSet rs = ps.executeQuery();
 
             if (rs.next()) {
-                // Login success - create session
                 HttpSession session = request.getSession();
                 session.setAttribute("userId", rs.getInt("user_id"));
                 session.setAttribute("userName", rs.getString("name"));
                 session.setAttribute("vehicleType", rs.getString("vehicle_type"));
 
                 response.sendRedirect("DashboardServlet");
-//                if (rs.next()) {
-//                    User user = new User(
-//                            rs.getInt("user_id"),
-//                            rs.getString("name"),
-//                            rs.getString("email"),
-//                            rs.getString("vehicle_type")
-//                    );
-//
-//                    HttpSession session = request.getSession();
-//                    session.setAttribute("loggedUser", user);
-            //}// storing user directly
-                    response.sendRedirect("DashboardServlet");
-
-            } else {
-                // Login failed+++++++++++++++++++++++
-
-                response.sendRedirect("index.jsp?error=1");
+                return;
             }
+
+            response.sendRedirect("index.jsp?error=1");
 
         } catch (SQLException e) {
             e.printStackTrace();
             response.sendRedirect("index.jsp?error=1");
         }
+    }
+    @Override
+    protected void doGet(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
+        request.getRequestDispatcher("index.jsp").forward(request, response);
     }
 }

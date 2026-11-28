@@ -6,10 +6,24 @@ A web-based Smart Parking Management System built using pure Java Servlets, JSP,
 - Session-based user authentication (Login/Logout)
 - Live color-coded parking grid (Green = Available, Red = Occupied)
 - Smart pricing engine (50% discount for Electric, 25% premium for Diesel)
-- Unique 6-digit booking code generation using java.util.Random
+- UUID-based unique booking code generation (8 characters)
 - Automatic overtime fee calculation using java.time.Duration
 - Active booking restriction (one booking per user at a time)
 - JDBC transactions for data consistency
+
+## Screenshots
+
+### Login
+![Login Page](screenshots/login.png)
+
+### Live Parking Dashboard
+![Dashboard](screenshots/dashboard.png)
+
+### Booking Confirmation
+![Booking Ticket](screenshots/booking.png)
+
+### Checkout Receipt
+![Checkout Receipt](screenshots/checkout.png)
 
 ## Tech Stack
 - **Backend:** Java Servlets (Jakarta EE 10)
@@ -24,6 +38,7 @@ MVC Pattern:
 - **Model** → ParkingSlot.java, Booking.java
 - **View** → index.jsp, dashboard.jsp, ticket.jsp
 - **Controller** → LoginServlet, BookingServlet, CheckoutServlet, DashboardServlet
+- **DAO** → ParkingDAO.java, BookingDAO.java
 
 ## Database
 3 tables: `users`, `parking_slots`, `bookings`
@@ -35,7 +50,7 @@ MVC Pattern:
 4. Update DB credentials in `DBConnection.java`
 5. Build with Maven: `mvn clean compile`
 6. Deploy to Apache Tomcat 11
-7. Access at `http://localhost:8082/SmartParkingSystem/`
+7. Access at `http://localhost:8080/SmartParkingSystem/` (or whichever port your Tomcat uses)
 
 ## Test Credentials
 | Email | Password | Vehicle Type |

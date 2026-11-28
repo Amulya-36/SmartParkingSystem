@@ -5,10 +5,7 @@
          https://jakarta.ee/xml/ns/jakartaee/web-app_6_0.xsd"
          version="6.0">
 
-  <display-name>SmartParkingSystem</display-name>
-
   <welcome-file-list>
-    <welcome-file>LoginServlet</welcome-file>
+    <welcome-file>index.jsp</welcome-file>
   </welcome-file-list>
-
 </web-app>
