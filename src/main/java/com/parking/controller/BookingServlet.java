@@ -11,7 +11,7 @@ import jakarta.servlet.http.HttpSession;
 
 import java.io.IOException;
 import java.time.LocalDateTime;
-import java.util.Random;
+import java.util.UUID;
 
 @WebServlet("/BookingServlet")
 public class BookingServlet extends HttpServlet {
@@ -49,8 +49,7 @@ public class BookingServlet extends HttpServlet {
             return;
         }
         // Generate 6-digit booking code
-        String bookingCode = String.valueOf(new Random().nextInt(900000) + 100000);
-
+        String bookingCode = UUID.randomUUID().toString().substring(0, 8).toUpperCase();
         // Create booking object
         Booking booking = new Booking(
                 userId,
